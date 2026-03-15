@@ -31,15 +31,15 @@ jobs:
     - name: Upload test report
       uses: actions/upload-artifact@v4
       with:
-        name: pytest-report
+        name: pytest-report-${{ matrix.python-version }}
         path: pytest-report.xml
     - name: Upload coverage report
       uses: actions/upload-artifact@v4
       with:
-        name: coverage-report
+        name: coverage-report-${{ matrix.python-version }}
         path: coverage.xml
     - name: Upload HTML coverage report
       uses: actions/upload-artifact@v4
       with:
-        name: coverage-html
+        name: coverage-html-${{ matrix.python-version }}
         path: coverage-html

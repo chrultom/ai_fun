@@ -1,7 +1,7 @@
 import os
 import tempfile
 import unittest
-from main import load_names, load_movies, save_name, recommend_movies
+from main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie
 
 class TestMainFunctions(unittest.TestCase):
     def test_load_names_with_ages(self):
@@ -55,5 +55,34 @@ class TestMainFunctions(unittest.TestCase):
         self.assertNotIn('B', titles)
         self.assertNotIn('C', titles)
 
-if __name__ == '__main__':
-    unittest.main()
+    def test_save_movies(self):
+        tf = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        try:
+            tf.close()
+            movies = [
+                {'title': 'Toy Story', 'min_age': 3},
+                {'title': 'Inception', 'min_age': 13}
+            ]
+            save_movies(tf.name, movies)
+            with open(tf.name, 'r', encoding='utf-8') as f:
+                content = f.read()
+            self.assertIn('Toy Story;3', content)
+            self.assertIn('Inception;13', content)
+        finally:
+            os.unlink(tf.name)
+
+    def test_add_movie(self):
+        tf = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        try:
+            tf.write('Existing Movie;10\n')
+            tf.close()
+            add_movie(tf.name, 'New Movie', 15)
+            movies = load_movies(tf.name)
+            titles = [m['title'] for m in movies]
+            self.assertIn('Existing Movie', titles)
+            self.assertIn('New Movie', titles)
+            ages = {m['title']: m['min_age'] for m in movies}
+            self.assertEqual(ages['Existing Movie'], 10)
+            self.assertEqual(ages['New Movie'], 15)
+        finally:
+            os.unlink(tf.name)

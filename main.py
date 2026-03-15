@@ -35,10 +35,17 @@ def recommend_movies(age, movies):
     recommended = [m for m in movies if m['min_age'] <= age]
     return recommended
 
+def save_movies(filename, movies):
+    """Save all movies to file"""
+    with open(filename, 'w', encoding='utf-8') as f:
+        for movie in movies:
+            f.write(f"{movie['title']};{movie['min_age']}\n")
+
 def add_movie(filename, title, min_age):
     """Add a new movie to the database"""
-    with open(filename, 'a', encoding='utf-8') as f:
-        f.write(f"{title};{min_age}\n")
+    movies = load_movies(filename)
+    movies.append({'title': title, 'min_age': min_age})
+    save_movies(filename, movies)
 
 def main():
     """Main function to run the movie recommendation system."""
@@ -56,6 +63,27 @@ def main():
             min_age = int(input("Enter minimum age: "))
             add_movie('movies.txt', title, min_age)
             print("Movie added successfully!")
+
+        remove_choice = input("Do you want to remove a movie? (y/n): ").strip().lower()
+        if remove_choice == 'y':
+            movies = load_movies('movies.txt')
+            if not movies:
+                print("No movies to remove.")
+            else:
+                print("Available movies:")
+                for i, movie in enumerate(movies):
+                    print(f"{i+1}. {movie['title']} (min age: {movie['min_age']})")
+                try:
+                    choice = int(input("Enter the number of the movie to remove: ")) - 1
+                    if 0 <= choice < len(movies):
+                        removed = movies.pop(choice)
+                        save_movies('movies.txt', movies)
+                        print(f"Removed: {removed['title']}")
+                    else:
+                        print("Invalid choice.")
+                except ValueError:
+                    print("Invalid input.")
+
         print("Admin session ended.")
     else:
         if name in existing_names:

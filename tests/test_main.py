@@ -1,0 +1,59 @@
+import os
+import tempfile
+import unittest
+from main import load_names, load_movies, save_name, recommend_movies
+
+class TestMainFunctions(unittest.TestCase):
+    def test_load_names_with_ages(self):
+        tf = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        try:
+            tf.write('Anna;28\nTomasz;35\n')
+            tf.close()
+            result = load_names(tf.name)
+            self.assertIsInstance(result, dict)
+            self.assertEqual(result.get('Anna'), 28)
+            self.assertEqual(result.get('Tomasz'), 35)
+        finally:
+            os.unlink(tf.name)
+
+    def test_load_movies(self):
+        tf = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        try:
+            tf.write('Toy Story;3\nInception;13\nBadLine\n')
+            tf.close()
+            movies = load_movies(tf.name)
+            self.assertIsInstance(movies, list)
+            titles = [m['title'] for m in movies]
+            self.assertIn('Toy Story', titles)
+            self.assertIn('Inception', titles)
+            ages = {m['title']: m['min_age'] for m in movies}
+            self.assertEqual(ages['Toy Story'], 3)
+            self.assertEqual(ages['Inception'], 13)
+        finally:
+            os.unlink(tf.name)
+
+    def test_save_name_appends(self):
+        tf = tempfile.NamedTemporaryFile(delete=False, mode='w', encoding='utf-8')
+        try:
+            tf.close()
+            save_name(tf.name, 'NewUser', 40)
+            with open(tf.name, 'r', encoding='utf-8') as f:
+                content = f.read()
+            self.assertIn('NewUser;40', content)
+        finally:
+            os.unlink(tf.name)
+
+    def test_recommend_movies_filters(self):
+        movies = [
+            {'title': 'A', 'min_age': 3},
+            {'title': 'B', 'min_age': 12},
+            {'title': 'C', 'min_age': 16},
+        ]
+        rec_for_10 = recommend_movies(10, movies)
+        titles = [m['title'] for m in rec_for_10]
+        self.assertIn('A', titles)
+        self.assertNotIn('B', titles)
+        self.assertNotIn('C', titles)
+
+if __name__ == '__main__':
+    unittest.main()

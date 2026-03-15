@@ -1,0 +1,10 @@
+Toy Story;3
+Shrek;7
+The Lion King;6
+Inception;13
+The Dark Knight;12
+Interstellar;13
+Frozen;7
+Avengers;13
+Coco;7
+Terminator;18

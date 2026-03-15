@@ -1,0 +1,7 @@
+Anna;28
+Tomasz;35
+Maria;22
+Piotr;45
+Janek;7
+TOmasz;40
+Tomek;6

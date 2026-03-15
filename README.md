@@ -37,6 +37,7 @@ A simple Python-based movie recommendation system that suggests movies based on 
 - Log in with the name "admin".
 - Choose to add a movie: Enter the title and minimum age.
 - Choose to remove a movie: Select from the list of available movies.
+- Choose to list all movies: Displays all movies in the database.
 - The changes are saved to `movies.txt`.
 
 ## Running Tests

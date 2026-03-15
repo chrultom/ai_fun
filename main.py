@@ -84,6 +84,16 @@ def main():
                 except ValueError:
                     print("Invalid input.")
 
+        list_choice = input("Do you want to list all movies? (y/n): ").strip().lower()
+        if list_choice == 'y':
+            movies = load_movies('movies.txt')
+            if not movies:
+                print("No movies in the database.")
+            else:
+                print("All movies:")
+                for movie in movies:
+                    print(f"- {movie['title']} (min age: {movie['min_age']})")
+
         print("Admin session ended.")
     else:
         if name in existing_names:

@@ -1,0 +1,69 @@
+# Movie Recommendation System
+
+A simple Python-based movie recommendation system that suggests movies based on user age. Users can enter their name and age, and the system will recommend appropriate movies from a database. Admins can manage the movie database by adding or removing movies.
+
+## Features
+
+- **User Registration/Login**: Users enter their name and age. New users are saved to a file.
+- **Movie Recommendations**: Based on the user's age, the system recommends movies that are suitable (minimum age <= user age).
+- **Admin Mode**: When logging in as "admin", you can add new movies or remove existing ones from the database.
+- **Data Storage**: Movies and user data are stored in simple text files (`movies.txt` and `names.txt`).
+
+## Project Structure
+
+- `main.py`: Main script containing all functions and the entry point.
+- `movies.txt`: Text file storing movie data in the format `title;min_age`.
+- `names.txt`: Text file storing user data in the format `name;age`.
+- `tests/`: Directory with unit tests.
+  - `test_main.py`: Unit tests for key functions.
+
+## How to Run
+
+1. Ensure you have Python 3 installed.
+2. Clone or download the project.
+3. Run the main script:
+   ```
+   python main.py
+   ```
+
+## Usage
+
+### For Regular Users
+- Enter your name when prompted.
+- If you're a new user, enter your age.
+- The system will display recommended movies based on your age.
+
+### For Admins
+- Log in with the name "admin".
+- Choose to add a movie: Enter the title and minimum age.
+- Choose to remove a movie: Select from the list of available movies.
+- The changes are saved to `movies.txt`.
+
+## Running Tests
+
+To run the unit tests, use:
+```
+python -m pytest tests/
+```
+
+## Example
+
+Sample `movies.txt`:
+```
+Toy Story;3
+Inception;13
+The Dark Knight;12
+```
+
+Sample `names.txt`:
+```
+Anna;28
+Tomasz;35
+```
+
+## Notes
+
+- No external libraries are required; uses only standard Python modules.
+- Data is stored in plain text files for simplicity.
+- This is a mini project for demonstration purposes.</content>
+<parameter name="filePath">c:\Users\TomaszChrul\python\ai_fun\README.md

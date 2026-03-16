@@ -1,5 +1,7 @@
 # Movie Recommendation System
 
+[![Python CI](https://github.com/chrultom/ai_fun/actions/workflows/python-ci.yml/badge.svg)](https://github.com/chrultom/ai_fun/actions/workflows/python-ci.yml)
+
 A simple Python-based movie recommendation system that suggests movies based on user age. Users can enter their name and age, and the system will recommend appropriate movies from a database. Admins can manage the movie database by adding or removing movies.
 
 ## Features

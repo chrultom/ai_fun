@@ -57,50 +57,62 @@ def main():
     existing_names = load_names('names.txt')
 
     if name == "admin":
-        add_choice = input("Do you want to add a movie? (y/n): ").strip().lower()
-        if add_choice == 'y':
-            title = input("Enter movie title: ").strip()
-            min_age = int(input("Enter minimum age: "))
-            add_movie('movies.txt', title, min_age)
-            print("Movie added successfully!")
+        while True:
+            print("\nAdmin menu:")
+            print("1) Add movie")
+            print("2) Remove movie")
+            print("3) Print all movies")
+            print("0) Exit")
 
-        remove_choice = input("Do you want to remove a movie? (y/n): ").strip().lower()
-        if remove_choice == 'y':
-            movies = load_movies('movies.txt')
-            if not movies:
-                print("No movies to remove.")
+            choice = input("Choose an option (0-3): ").strip()
+
+            if choice == '1':
+                title = input("Enter movie title: ").strip()
+                min_age = int(input("Enter minimum age: "))
+                add_movie('movies.txt', title, min_age)
+                print("Movie added successfully!")
+            elif choice == '2':
+                movies = load_movies('movies.txt')
+                if not movies:
+                    print("No movies to remove.")
+                else:
+                    print("Available movies:")
+                    for i, movie in enumerate(movies):
+                        print(f"{i+1}. {movie['title']} (min age: {movie['min_age']})")
+                    try:
+                        idx = int(input("Enter the number of the movie to remove: ")) - 1
+                        if 0 <= idx < len(movies):
+                            removed = movies.pop(idx)
+                            save_movies('movies.txt', movies)
+                            print(f"Removed: {removed['title']}")
+                        else:
+                            print("Invalid choice.")
+                    except ValueError:
+                        print("Invalid input.")
+            elif choice == '3':
+                movies = load_movies('movies.txt')
+                if not movies:
+                    print("No movies in the database.")
+                else:
+                    print("All movies:")
+                    for movie in movies:
+                        print(f"- {movie['title']} (min age: {movie['min_age']})")
+            elif choice == '0':
+                print("Admin session ended.")
+                break
             else:
-                print("Available movies:")
-                for i, movie in enumerate(movies):
-                    print(f"{i+1}. {movie['title']} (min age: {movie['min_age']})")
-                try:
-                    choice = int(input("Enter the number of the movie to remove: ")) - 1
-                    if 0 <= choice < len(movies):
-                        removed = movies.pop(choice)
-                        save_movies('movies.txt', movies)
-                        print(f"Removed: {removed['title']}")
-                    else:
-                        print("Invalid choice.")
-                except ValueError:
-                    print("Invalid input.")
-
-        list_choice = input("Do you want to list all movies? (y/n): ").strip().lower()
-        if list_choice == 'y':
-            movies = load_movies('movies.txt')
-            if not movies:
-                print("No movies in the database.")
-            else:
-                print("All movies:")
-                for movie in movies:
-                    print(f"- {movie['title']} (min age: {movie['min_age']})")
-
-        print("Admin session ended.")
+                print("Invalid option. Please choose 0-3.")
     else:
         if name in existing_names:
             user_age = existing_names[name]
             print(f"\nWelcome back, {name}! You are {user_age} years old.")
         else:
-            print(f"\nNew user: {name}")
+            print(f"\nUser not found: {name}")
+            create = input("Do you want to create a user with this name? (y/n): ").strip().lower()
+            if create != 'y':
+                print("Goodbye!")
+                return
+
             user_age = int(input("Enter your age: "))
             save_name('names.txt', name, user_age)
 

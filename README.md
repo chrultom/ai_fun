@@ -8,7 +8,8 @@ A simple Python-based movie recommendation system that suggests movies based on 
 
 - **User Registration/Login**: Users enter their name and age. New users are saved to a file.
 - **Movie Recommendations**: Based on the user's age, the system recommends movies that are suitable (minimum age <= user age).
-- **Admin Mode**: When logging in as "admin", you can add new movies or remove existing ones from the database.
+- **Admin Mode**: When logging in as "admin", you get a numbered menu (1=add movie, 2=remove movie, 3=list movies, 0=exit) to manage the database.
+- **User Creation Prompt**: If you enter a name that doesn't exist, the system asks if you want to create a user record; if you decline, the program exits.
 - **Data Storage**: Movies and user data are stored in simple text files (`movies.txt` and `names.txt`).
 
 ## Project Structure

@@ -1,7 +1,9 @@
+import io
 import os
 import tempfile
 import unittest
-from main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie
+from unittest.mock import patch
+from main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie, main
 
 class TestMainFunctions(unittest.TestCase):
     def test_load_names_with_ages(self):
@@ -86,3 +88,44 @@ class TestMainFunctions(unittest.TestCase):
             self.assertEqual(ages['New Movie'], 15)
         finally:
             os.unlink(tf.name)
+
+    def test_main_exits_when_user_not_created(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cwd = os.getcwd()
+            try:
+                os.chdir(tmpdir)
+                # create empty data files
+                open('names.txt', 'w', encoding='utf-8').close()
+                open('movies.txt', 'w', encoding='utf-8').close()
+
+                inputs = ['UnknownUser', 'n']
+                with patch('builtins.input', side_effect=inputs), patch('sys.stdout', new=io.StringIO()) as fake_out:
+                    main()
+                output = fake_out.getvalue()
+                self.assertIn('User not found', output)
+                self.assertIn('Goodbye', output)
+
+                with open('names.txt', 'r', encoding='utf-8') as f:
+                    self.assertNotIn('UnknownUser', f.read())
+            finally:
+                os.chdir(cwd)
+
+    def test_main_creates_user_when_confirmed(self):
+        with tempfile.TemporaryDirectory() as tmpdir:
+            cwd = os.getcwd()
+            try:
+                os.chdir(tmpdir)
+                # prepare movie data so recommendation runs
+                with open('movies.txt', 'w', encoding='utf-8') as f:
+                    f.write('Toy Story;3\n')
+
+                inputs = ['NewUser', 'y', '25']
+                with patch('builtins.input', side_effect=inputs), patch('sys.stdout', new=io.StringIO()) as fake_out:
+                    main()
+                output = fake_out.getvalue()
+                self.assertIn('Recommended movies', output)
+
+                with open('names.txt', 'r', encoding='utf-8') as f:
+                    self.assertIn('NewUser;25', f.read())
+            finally:
+                os.chdir(cwd)

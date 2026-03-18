@@ -14,13 +14,35 @@ A simple Python-based movie recommendation system that suggests movies based on 
 
 ## Project Structure
 
-- `main.py`: Main script containing all functions and the entry point.
+- `main.py`: Console-based entry point with all functions.
+- `gui_main.py`: GUI version using tkinter (modern, user-friendly interface).
 - `movies.txt`: Text file storing movie data in the format `title;min_age`.
 - `names.txt`: Text file storing user data in the format `name;age`.
+- `venv/`: Virtual environment directory (Python dependencies isolation).
 - `tests/`: Directory with unit tests.
   - `test_main.py`: Unit tests for key functions.
 
 ## How to Run
+
+### Option 1: GUI Version (Recommended) 🖥️
+
+The GUI version provides a user-friendly graphical interface.
+
+1. Ensure you have Python 3 installed.
+2. Clone or download the project.
+3. Create and activate a virtual environment:
+   ```
+   python -m venv venv
+   .\venv\Scripts\activate
+   ```
+4. Run the GUI application:
+   ```
+   python gui_main.py
+   ```
+
+### Option 2: Console Version 💻
+
+The original console-based version.
 
 1. Ensure you have Python 3 installed.
 2. Clone or download the project.
@@ -31,12 +53,19 @@ A simple Python-based movie recommendation system that suggests movies based on 
 
 ## Usage
 
-### For Regular Users
+### GUI Version Features 🎨
+- **Login Screen**: Simple username input with Enter key support
+- **User Dashboard**: View all recommended movies for your age
+- **Admin Panel**: Full movie database management (add, remove, list)
+- **Interactive Dialogs**: Modal windows for data entry and selection
+- **Responsive UI**: Clean, modern interface with color-coded buttons
+
+### For Regular Users (Console)
 - Enter your name when prompted.
 - If you're a new user, enter your age.
 - The system will display recommended movies based on your age.
 
-### For Admins
+### For Admins (Console)
 - Log in with the name "admin".
 - Choose to add a movie: Enter the title and minimum age.
 - Choose to remove a movie: Select from the list of available movies.

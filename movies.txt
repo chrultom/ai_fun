@@ -5,7 +5,6 @@ Inception;13
 The Dark Knight;12
 Interstellar;13
 Avengers;13
-Coco;7
 Terminator;18
 Oktonauci;3
 Terminator;16

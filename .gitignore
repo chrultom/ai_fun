@@ -2,7 +2,19 @@
 __pycache__/
 *.py[cod]
 
+# Virtual environments
+venv/
+env/
+ENV/
+
 # Distribution / packaging
 build/
 dist/
 *.egg-info/
+
+# IDE
+.vscode/
+.idea/
+
+# Pytest
+.pytest_cache/

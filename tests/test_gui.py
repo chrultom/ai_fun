@@ -4,7 +4,8 @@ import tempfile
 import unittest
 import tkinter as tk
 
-# Import functions from gui_main (should be same as main.py)
+# Check if we're in GitHub Actions or headless CI environment
+IS_CI = os.environ.get('CI') == 'true' or os.environ.get('GITHUB_ACTIONS') == 'true'
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gui_main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie, MovieApp
 
@@ -113,6 +114,7 @@ class TestGUIFunctions(unittest.TestCase):
             os.unlink(tf.name)
 
 
+@unittest.skipIf(IS_CI, "Skipping GUI tests in CI/CD environments (no display)")
 class TestMovieAppClass(unittest.TestCase):
     """Test MovieApp GUI class methods"""
     

@@ -18,24 +18,21 @@ A simple Python-based movie recommendation system that suggests movies based on 
 - `gui_main.py`: GUI version using tkinter (modern, user-friendly interface).
 - `movies.txt`: Text file storing movie data in the format `title;min_age`.
 - `names.txt`: Text file storing user data in the format `name;age`.
+- `requirements.txt`: Python dependencies for testing (pytest, pytest-cov, pytest-html).
 - `venv/`: Virtual environment directory (Python dependencies isolation).
 - `tests/`: Directory with unit tests.
-  - `test_main.py`: Unit tests for key functions.
+  - `test_main.py`: Unit tests for console version.
+  - `test_gui.py`: Unit tests for GUI version and data persistence.
 
 ## How to Run
 
 ### Option 1: GUI Version (Recommended) 🖥️
 
-The GUI version provides a user-friendly graphical interface.
+The GUI version provides a user-friendly graphical interface. No external dependencies required - tkinter is bundled with Python!
 
 1. Ensure you have Python 3 installed.
 2. Clone or download the project.
-3. Create and activate a virtual environment:
-   ```
-   python -m venv venv
-   .\venv\Scripts\activate
-   ```
-4. Run the GUI application:
+3. Run the GUI application:
    ```
    python gui_main.py
    ```
@@ -74,10 +71,31 @@ The original console-based version.
 
 ## Running Tests
 
-To run the unit tests, use:
+### Install Test Dependencies
+
 ```
-python -m pytest tests/
+pip install -r requirements.txt
 ```
+
+### Run All Tests with pytest
+
+```
+python -m pytest tests/ -v
+```
+
+### Run Tests with Coverage Report
+
+```
+python -m pytest tests/ --cov=. --cov-report=html
+```
+
+### CI/CD
+
+This project uses **GitHub Actions** for continuous integration:
+- Runs tests on Python 3.10, 3.11, and 3.12
+- Uses **Xvfb** (virtual display) to test GUI components in headless environments
+- Generates HTML test reports and coverage reports
+- View the workflow: [`.github/workflows/python-ci.yml`](.github/workflows/python-ci.yml)
 
 ## Example
 
@@ -96,6 +114,7 @@ Tomasz;35
 
 ## Notes
 
-- No external libraries are required; uses only standard Python modules.
-- Data is stored in plain text files for simplicity.
-- This is a mini project for demonstration purposes. **Pure vibe coding** – not a single line was written manually.
+- **No external dependencies for the app**: GUI uses only tkinter (bundled with Python). Both console and GUI versions work without installing anything extra.
+- **Testing dependencies**: pytest, pytest-cov, and pytest-html are optional (only for running tests).
+- **Data storage**: Movies and user data are stored in plain text files for simplicity.
+- **Pure vibe coding**: Not a single line was written manually.

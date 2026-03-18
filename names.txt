@@ -6,3 +6,4 @@ Janek;7
 TOmasz;40
 Tomek;6
 Karolina;18
+Kuba;9

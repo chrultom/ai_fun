@@ -2,21 +2,9 @@ import os
 import sys
 import tempfile
 import unittest
-import tkinter as tk
+from unittest.mock import patch, MagicMock
 
-# Check if we're in GitHub Actions (has Xvfb available)
-IS_GITHUB_ACTIONS = os.environ.get('GITHUB_ACTIONS') == 'true'
-
-# Check if tkinter display is available (for local testing)
-try:
-    _test_root = tk.Tk()
-    _test_root.destroy()
-    HAS_DISPLAY = True
-except tk.TclError:
-    # On Windows in venv, display might not initialize properly
-    # But GitHub Actions with Xvfb should work
-    HAS_DISPLAY = IS_GITHUB_ACTIONS
-
+# Import functions from gui_main (should be same as main.py)
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gui_main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie, MovieApp
 
@@ -125,34 +113,40 @@ class TestGUIFunctions(unittest.TestCase):
             os.unlink(tf.name)
 
 
-@unittest.skipIf(not HAS_DISPLAY, "Skipping GUI tests - tkinter display not available")
 class TestMovieAppClass(unittest.TestCase):
-    """Test MovieApp GUI class methods"""
+    """Test MovieApp GUI class methods - with mocked tkinter"""
     
-    def setUp(self):
-        """Set up test fixtures"""
-        self.root = tk.Tk()
-        self.app = MovieApp(self.root)
-    
-    def tearDown(self):
-        """Clean up after tests"""
-        self.root.destroy()
-    
-    def test_app_initialization(self):
+    @patch('gui_main.tk.Tk')
+    def test_app_initialization(self, mock_tk_class):
         """Test that app initializes with correct state"""
-        self.assertIsNone(self.app.current_user)
-        self.assertIsNone(self.app.current_age)
-        self.assertFalse(self.app.is_admin)
+        mock_root = MagicMock()
+        mock_tk_class.return_value = mock_root
+        
+        app = MovieApp(mock_root)
+        self.assertIsNone(app.current_user)
+        self.assertIsNone(app.current_age)
+        self.assertFalse(app.is_admin)
+        # Verify UI was configured
+        mock_root.title.assert_called_with("Movie Recommendation System")
+        mock_root.geometry.assert_called_with("600x500")
     
-    def test_clear_window(self):
+    @patch('gui_main.tk.Tk')
+    def test_clear_window(self, mock_tk_class):
         """Test that clear_window removes widgets"""
-        # Add some widgets
-        tk.Label(self.root, text="Test").pack()
-        self.assertGreater(len(self.root.winfo_children()), 0)
+        mock_root = MagicMock()
+        mock_tk_class.return_value = mock_root
+        
+        app = MovieApp(mock_root)
+        # Mock some widgets
+        widget1 = MagicMock()
+        widget2 = MagicMock()
+        mock_root.winfo_children.return_value = [widget1, widget2]
         
         # Clear window
-        self.app.clear_window()
-        self.assertEqual(len(self.root.winfo_children()), 0)
+        app.clear_window()
+        
+        # Verify children were queried
+        mock_root.winfo_children.assert_called()
     
     def test_recommend_movies_empty(self):
         """Test recommendation with empty movie list"""

@@ -4,8 +4,19 @@ import tempfile
 import unittest
 import tkinter as tk
 
-# Check if we're in GitHub Actions or headless CI environment
-IS_CI = os.environ.get('CI') == 'true' or os.environ.get('GITHUB_ACTIONS') == 'true'
+# Check if we're in GitHub Actions (has Xvfb available)
+IS_GITHUB_ACTIONS = os.environ.get('GITHUB_ACTIONS') == 'true'
+
+# Check if tkinter display is available (for local testing)
+try:
+    _test_root = tk.Tk()
+    _test_root.destroy()
+    HAS_DISPLAY = True
+except tk.TclError:
+    # On Windows in venv, display might not initialize properly
+    # But GitHub Actions with Xvfb should work
+    HAS_DISPLAY = IS_GITHUB_ACTIONS
+
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from gui_main import load_names, load_movies, save_name, recommend_movies, save_movies, add_movie, MovieApp
 
@@ -114,7 +125,7 @@ class TestGUIFunctions(unittest.TestCase):
             os.unlink(tf.name)
 
 
-@unittest.skipIf(IS_CI, "Skipping GUI tests in CI/CD environments (no display)")
+@unittest.skipIf(not HAS_DISPLAY, "Skipping GUI tests - tkinter display not available")
 class TestMovieAppClass(unittest.TestCase):
     """Test MovieApp GUI class methods"""
     

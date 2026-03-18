@@ -69,5 +69,4 @@ Tomasz;35
 
 - No external libraries are required; uses only standard Python modules.
 - Data is stored in plain text files for simplicity.
-- This is a mini project for demonstration purposes.</content>
-<parameter name="filePath">c:\Users\TomaszChrul\python\ai_fun\README.md
+- This is a mini project for demonstration purposes. **Pure vibe coding** – not a single line was written manually.
